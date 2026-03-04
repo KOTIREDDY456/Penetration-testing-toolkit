@@ -1,0 +1,61 @@
+[3/4, 1:07 PM] abbanakotireddy76: import port_scanner
+import dir_bruteforce
+import bruteforce
+
+print("===== Python Penetration Testing Toolkit =====")
+
+print("1. Port Scanner")
+print("2. Directory Brute Forcer")
+print("3. Login Bruteforce")
+
+choice = input("Select option: ")
+
+if choice == "1":
+    target = input("Enter target IP: ")
+    port_scanner.scan_ports(target)
+
+elif choice == "2":
+    url = input("Enter target URL: ")
+    dir_bruteforce.scan_directories(url)
+
+elif choice == "3":
+    url = input("Enter login URL: ")
+    bruteforce.login_attack(url)
+
+else:
+    print("Invalid option")
+[3/4, 1:07 PM] abbanakotireddy76: import socket
+
+def scan_ports(target):
+
+    print("Scanning target:", target)
+
+    ports = [21,22,23,25,53,80,110,139,143,443,445,3389]
+
+    for port in ports:
+
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        socket.setdefaulttimeout(1)
+
+        result = sock.connect_ex((target, port))
+
+        if result == 0:
+            print("[OPEN] Port", port)
+
+        sock.close()
+[3/4, 1:08 PM] abbanakotireddy76: import requests
+
+def scan_directories(url):
+
+    wordlist = open("wordlist.txt","r")
+
+    for word in wordlist:
+
+        word = word.strip()
+
+        target = url + "/" + word
+
+        response = requests.get(target)
+
+        if response.status_code == 200:
+            print("[FOUND]", target)
